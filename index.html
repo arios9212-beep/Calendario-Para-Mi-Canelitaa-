@@ -118,18 +118,20 @@
     .house-wrap { position: relative; filter: drop-shadow(var(--shadow)); }
 
     .chimney {
-      width: 48px;
-      height: 54px;
+      width: 44px;
+      height: 46px;
       background: linear-gradient(180deg, #b88c5a, #976d41);
       border-radius: 8px 8px 0 0;
       position: absolute;
-      top: 16px;
-      right: 16%;
+      top: 12px;
+      right: 19%;
       border: 2px solid rgba(44, 37, 33, 0.14);
+      z-index: 0;
     }
 
     .roof {
       position: relative;
+      z-index: 1;
       height: 112px;
       margin: 0 auto;
       width: 100%;
@@ -152,6 +154,8 @@
     }
 
     .house-body {
+      position: relative;
+      z-index: 1;
       background: var(--surface);
       border: 2px solid var(--border);
       border-top: none;
@@ -313,6 +317,7 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 560px) {
+      .chimney { width: 34px; height: 34px; top: 24px; right: 20%; }
       .house-body { padding: 14px; }
       .grid-3x3 { gap: 9px; }
       .drawer { padding: 10px 8px 12px; min-height: 112px; }
@@ -375,78 +380,126 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const STORAGE_KEY = "calendario_thais_2026_abiertos_v1";
+    (function () {
+      const STORAGE_KEY = "calendario_thais_2026_abiertos_v1";
 
-    const ENTRIES = [
-      { day: 1, date: "2026-12-23", label: "23 dic", fullDate: "23 de diciembre de 2026", text: "Qué bien se siente que formes parte de mis días, mi vida. Contigo todo tiene otro brillo, mi niña preciosa. Me encanta cuidarte en silencio y sentir lo bonito que es tenerte en los detalles que me has regalado, ya que para mí siempre estás presente en esos lindos detalles." },
-      { day: 2, date: "2026-12-24", label: "24 dic", fullDate: "24 de diciembre de 2026", text: "Si hoy tuviera que elegir una canción de fondo para todo el día, sería una de esas bonitas y tranquilas que me recuerdan a ute, mi niña preciosa. Así como la canción de Elvis Presley («Can't Help Falling in Love»), con esa ternura que me calma y esa dulzura que haces transmitir cuando estoy contigo, confirmándome que mi lugar favorito es tu corazón." },
-      { day: 3, date: "2026-12-25", label: "25 dic", fullDate: "25 de diciembre de 2026", text: "¡Feliz Navidad, mi niña tikitaa 💕! De verdad que no necesito ningún regalo envuelto porque el mejor regalo que me pudo dar la vida fue coincidir contigo. Espero que hoy la pases súper bonito, rodeada de paz, cariño, cosas ricas y motivos para sonreír. Gracias por iluminarme los días con tu forma de ser, por tu ternura y por hacer que todo se sienta más lindo desde que estás aquí. Ute se merece todo lo bueno de este mundo, hoy y siempre, mi canelitaa hermosa. Ojalá esta Navidad te abrace tan bonito como yo quisiera abrazarte ahorita, mi vida." },
-      { day: 4, date: "2026-12-26", label: "26 dic", fullDate: "26 de diciembre de 2026", text: "No sé por qué, pero las cosas que tienen encanto, que se sienten sinceras y que dan paz sin hacer ruido siempre me recuerdan a ute, mi amorcito. Es como que sin darte cuenta haces que todo lo bonito tenga tu nombre en mi cabeza, como un lirio que nunca se apaga." },
-      { day: 5, date: "2026-12-27", label: "27 dic", fullDate: "27 de diciembre de 2026", text: "Si hoy armáramos un viaje corto sin mapa, no me importaría el destino mientras sea contigo, mi corazón preciosa. Con ute cualquier lugar se siente como casa, incluso en los días más simples." },
-      { day: 6, date: "2026-12-28", label: "28 dic", fullDate: "28 de diciembre de 2026", text: "De verdad que ute se merece todo lo bonito de este mundo, mi canelitaa. No hay un solo día en el que no me dé cuenta de lo especial que es y de la suerte tan grande que tengo de tenerla cerca, de poder quererla y cuidarla a mi manera. Me encanta ver cómo cualquier cosa sencilla se vuelve más linda cuando ute está, porque tiene una forma de ser que abraza el alma, mi vida." },
-      { day: 7, date: "2026-12-29", label: "29 dic", fullDate: "29 de diciembre de 2026", text: "Si hoy pudiera consentirte sin límite de nada, te llevaría tu antojo favorito solo para verte feliz, mi vida. Porque verte bien y contenta es de mis cosas favoritas." },
-      { day: 8, date: "2026-12-30", label: "30 dic", fullDate: "30 de diciembre de 2026", text: "Si tuviéramos que ponerle título a este año como si fuera una serie o peli, definitivamente tendría que llevar tu nombre, mi niña. Fuiste y serás mi parte favorita de principio a fin." },
-      { day: 9, date: "2026-12-31", label: "31 dic", fullDate: "31 de diciembre de 2026", text: "Ute sabe que cerrar el año contigo es lo mejor que me pudo haber pasado, mi amor. De verdad que en medio de todo lo que fue este año, tenerte, escucharte y compartir estos momentos contigo fue lo más bonito. Contigo cualquier recuerdo vale la pena, hasta los más chiquitos o sin sentido. Gracias por estar, por tu forma de ser y por quedarte en mi vida; ojalá el año que viene nos traiga un montón de días tranquilos, risas y cosas que guardar. Confío en que nos va a ir bien en lo que nos propongamos, porque Dios está con nosotros. Te quiero tanto, mi niña tikitaa." }
-    ];
+      const ENTRIES = [
+        { day: 1, date: "2026-12-23", label: "23 dic", fullDate: "23 de diciembre de 2026", text: "Qué bien se siente que formes parte de mis días, mi vida. Contigo todo tiene otro brillo, mi niña preciosa. Me encanta cuidarte en silencio y sentir lo bonito que es tenerte en los detalles que me has regalado, ya que para mí siempre estás presente en esos lindos detalles." },
+        { day: 2, date: "2026-12-24", label: "24 dic", fullDate: "24 de diciembre de 2026", text: "Si hoy tuviera que elegir una canción de fondo para todo el día, sería una de esas bonitas y tranquilas que me recuerdan a ute, mi niña preciosa. Así como la canción de Elvis Presley («Can't Help Falling in Love»), con esa ternura que me calma y esa dulzura que haces transmitir cuando estoy contigo, confirmándome que mi lugar favorito es tu corazón." },
+        { day: 3, date: "2026-12-25", label: "25 dic", fullDate: "25 de diciembre de 2026", text: "¡Feliz Navidad, mi niña tikitaa 💕! De verdad que no necesito ningún regalo envuelto porque el mejor regalo que me pudo dar la vida fue coincidir contigo. Espero que hoy la pases súper bonito, rodeada de paz, cariño, cosas ricas y motivos para sonreír. Gracias por iluminarme los días con tu forma de ser, por tu ternura y por hacer que todo se sienta más lindo desde que estás aquí. Ute se merece todo lo bueno de este mundo, hoy y siempre, mi canelitaa hermosa. Ojalá esta Navidad te abrace tan bonito como yo quisiera abrazarte ahorita, mi vida." },
+        { day: 4, date: "2026-12-26", label: "26 dic", fullDate: "26 de diciembre de 2026", text: "No sé por qué, pero las cosas que tienen encanto, que se sienten sinceras y que dan paz sin hacer ruido siempre me recuerdan a ute, mi amorcito. Es como que sin darte cuenta haces que todo lo bonito tenga tu nombre en mi cabeza, como un lirio que nunca se apaga." },
+        { day: 5, date: "2026-12-27", label: "27 dic", fullDate: "27 de diciembre de 2026", text: "Si hoy armáramos un viaje corto sin mapa, no me importaría el destino mientras sea contigo, mi corazón preciosa. Con ute cualquier lugar se siente como casa, incluso en los días más simples." },
+        { day: 6, date: "2026-12-28", label: "28 dic", fullDate: "28 de diciembre de 2026", text: "De verdad que ute se merece todo lo bonito de este mundo, mi canelitaa. No hay un solo día en el que no me dé cuenta de lo especial que es y de la suerte tan grande que tengo de tenerla cerca, de poder quererla y cuidarla a mi manera. Me encanta ver cómo cualquier cosa sencilla se vuelve más linda cuando ute está, porque tiene una forma de ser que abraza el alma, mi vida." },
+        { day: 7, date: "2026-12-29", label: "29 dic", fullDate: "29 de diciembre de 2026", text: "Si hoy pudiera consentirte sin límite de nada, te llevaría tu antojo favorito solo para verte feliz, mi vida. Porque verte bien y contenta es de mis cosas favoritas." },
+        { day: 8, date: "2026-12-30", label: "30 dic", fullDate: "30 de diciembre de 2026", text: "Si tuviéramos que ponerle título a este año como si fuera una serie o peli, definitivamente tendría que llevar tu nombre, mi niña. Fuiste y serás mi parte favorita de principio a fin." },
+        { day: 9, date: "2026-12-31", label: "31 dic", fullDate: "31 de diciembre de 2026", text: "Ute sabe que cerrar el año contigo es lo mejor que me pudo haber pasado, mi amor. De verdad que en medio de todo lo que fue este año, tenerte, escucharte y compartir estos momentos contigo fue lo más bonito. Contigo cualquier recuerdo vale la pena, hasta los más chiquitos o sin sentido. Gracias por estar, por tu forma de ser y por quedarte en mi vida; ojalá el año que viene nos traiga un montón de días tranquilos, risas y cosas que guardar. Confío en que nos va a ir bien en lo que nos propongamos, porque Dios está con nosotros. Te quiero tanto, mi niña tikitaa." }
+      ];
 
-    function getLocalDateKey(now = new Date()) {
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, "0");
-      const d = String(now.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function loadOpenedDays() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return new Set(Array.isArray(parsed) ? parsed : []);
-      } catch {
-        return new Set();
+      function getLocalDateKey(now) {
+        const d = now || new Date();
+        const year = d.getFullYear();
+        const month = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return year + "-" + month + "-" + day;
       }
-    }
 
-    function saveOpenedDays(set) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...set])); } catch {}
-    }
+      function loadOpenedDays() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(parsed) ? parsed : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
 
-    function lilySvg(opened) {
-      const petal = opened ? "#c98a9b" : "#8aa190";
-      const inner = opened ? "#f7e6ec" : "#eef3ef";
-      return `
-        <svg class="lily-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-          <path d="M24 6C28 14 29 22 24 28C19 22 20 14 24 6Z" fill="${petal}"/>
-          <path d="M11 16C19 18 24 23 24 30C17 29 12 24 11 16Z" fill="${petal}" opacity="0.88"/>
-          <path d="M37 16C29 18 24 23 24 30C31 29 36 24 37 16Z" fill="${petal}" opacity="0.88"/>
-          <path d="M16 36C19 30 22 28 24 28C26 28 29 30 32 36C27 37 21 37 16 36Z" fill="#5c7361"/>
-          <circle cx="24" cy="24" r="3.2" fill="${inner}"/>
-        </svg>
-      `;
-    }
+      function saveOpenedDays(set) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(set))); } catch (e) {}
+      }
 
-    const gridEl = document.getElementById("drawersGrid");
-    const progressTextEl = document.getElementById("progressText");
-    const progressFillEl = document.getElementById("progressFill");
-    const todayLabelEl = document.getElementById("todayLabel");
-    const backdropEl = document.getElementById("modalBackdrop");
-    const modalTagEl = document.getElementById("modalTag");
-    const modalTitleEl = document.getElementById("modalTitle");
-    const modalBodyEl = document.getElementById("modalBody");
-    const prevBtnEl = document.getElementById("prevBtn");
-    const nextBtnEl = document.getElementById("nextBtn");
-    const copyBtnEl = document.getElementById("copyBtn");
-    const closeBtnEl = document.getElementById("closeBtn");
-    const toastEl = document.getElementById("toast");
+      function lilySvg(opened) {
+        const petal = opened ? "#c98a9b" : "#8aa190";
+        const inner = opened ? "#f7e6ec" : "#eef3ef";
+        return (
+          '<svg class="lily-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">' +
+            '<path d="M24 6C28 14 29 22 24 28C19 22 20 14 24 6Z" fill="' + petal + '"/>' +
+            '<path d="M11 16C19 18 24 23 24 30C17 29 12 24 11 16Z" fill="' + petal + '" opacity="0.88"/>' +
+            '<path d="M37 16C29 18 24 23 24 30C31 29 36 24 37 16Z" fill="' + petal + '" opacity="0.88"/>' +
+            '<path d="M16 36C19 30 22 28 24 28C26 28 29 30 32 36C27 37 21 37 16 36Z" fill="#5c7361"/>' +
+            '<circle cx="24" cy="24" r="3.2" fill="' + inner + '"/>' +
+          '</svg>'
+        );
+      }
 
-    let openedSet = loadOpenedDays();
-    let currentIndex = 0;
-    let currentCopyText = "";
+      const gridEl = document.getElementById("drawersGrid");
+      const progressTextEl = document.getElementById("progressText");
+      const progressFillEl = document.getElementById("progressFill");
+      const todayLabelEl = document.getElementById("todayLabel");
+      const backdropEl = document.getElementById("modalBackdrop");
+      const modalTagEl = document.getElementById("modalTag");
+      const modalTitleEl = document.getElementById("modalTitle");
+      const modalBodyEl = document.getElementById("modalBody");
+      const prevBtnEl = document.getElementById("prevBtn");
+      const nextBtnEl = document.getElementById("nextBtn");
+      const copyBtnEl = document.getElementById("copyBtn");
+      const closeBtnEl = document.getElementById("closeBtn");
+      const toastEl = document.getElementById("toast");
 
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2200);
-    }
+      let openedSet = loadOpenedDays();
+      let currentIndex = 0;
+      let currentCopyText = "";
 
-    
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+      }
+
+      function updateProgress() {
+        const count = openedSet.size;
+        const pct = Math.round((count / ENTRIES.length) * 100);
+        progressTextEl.textContent = count + " de " + ENTRIES.length + " cajones abiertos";
+        progressFillEl.style.width = pct + "%";
+      }
+
+      function renderGrid() {
+        const todayKey = getLocalDateKey();
+        todayLabelEl.textContent = "Hoy: " + todayKey;
+        gridEl.innerHTML = "";
+
+        ENTRIES.forEach(function (entry, idx) {
+          const isUnlocked = todayKey >= entry.date;
+          const isOpened = openedSet.has(entry.day);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "drawer " + (isUnlocked ? "unlocked" : "locked") + (isOpened ? " opened" : "");
+          const statusText = isOpened ? "Leído" : (isUnlocked ? "Listo" : "Bloqueado");
+
+          btn.innerHTML =
+            '<div class="drawer-top"><span>Cajón ' + entry.day + '</span><span class="status-pill">' + statusText + '</span></div>' +
+            lilySvg(isOpened) +
+            '<div class="drawer-date">' + entry.label + '</div>' +
+            '<div class="drawer-handle" aria-hidden="true"></div>';
+
+          btn.addEventListener("click", function () { openModalAt(idx); });
+          gridEl.appendChild(btn);
+        });
+
+        updateProgress();
+      }
+
+      function openModalAt(index) {
+        currentIndex = (index + ENTRIES.length) % ENTRIES.length;
+        const entry = ENTRIES[currentIndex];
+        const todayKey = getLocalDateKey();
+        const isUnlocked = todayKey >= entry.date;
+
+        modalTagEl.textContent = "Cajón " + entry.day + " de 9";
+        modalTitleEl.textContent = entry.fullDate;
+
+        if (!isUnlocked) {
+          currentCopyText = "";
+          copyBtnEl.hidden = true;
+          modalBodyEl.innerHTML =
+            '<p class="modal-locked">Es
