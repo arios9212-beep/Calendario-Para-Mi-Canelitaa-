@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi Canelita Bella</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #f7f2ea;
+      --bg-linen: #efe7db;
+      --surface: #fcf9f4;
+      --surface-warm: #f4ece0;
+      --ink: #2c2521;
+      --ink-soft: #6b5e55;
+      --sage: #5c7361;
+      --sage-deep: #3f5344;
+      --lily: #c98a9b;
+      --lily-soft: #f2dfe5;
+      --gold: #b88c5a;
+      --roof: #4a5e4f;
+      --roof-dark: #38493d;
+      --border: rgba(74, 94, 79, 0.18);
+      --shadow: 0 18px 45px rgba(44, 37, 33, 0.09);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(201, 138, 155, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(92, 115, 97, 0.14), transparent 38%),
+        linear-gradient(180deg, var(--bg-cream) 0%, var(--bg-linen) 100%);
+      padding: 26px 16px 56px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page { width: 100%; max-width: 780px; }
+
+    .header { text-align: center; margin-bottom: 22px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      color: var(--sage-deep);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--ink-soft);
+      font-size: clamp(0.95rem, 2.3vw, 1.08rem);
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px rgba(44, 37, 33, 0.05);
+      margin-bottom: 22px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--sage-deep);
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e6ddd0;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sage), var(--lily));
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .house-wrap { position: relative; filter: drop-shadow(var(--shadow)); }
+
+    .chimney {
+      width: 48px;
+      height: 54px;
+      background: linear-gradient(180deg, #b88c5a, #976d41);
+      border-radius: 8px 8px 0 0;
+      position: absolute;
+      top: 16px;
+      right: 16%;
+      border: 2px solid rgba(44, 37, 33, 0.14);
+    }
+
+    .roof {
+      position: relative;
+      height: 112px;
+      margin: 0 auto;
+      width: 100%;
+      clip-path: polygon(50% 0%, 2% 100%, 98% 100%);
+      background: linear-gradient(180deg, var(--roof) 0%, var(--roof-dark) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 14px;
+    }
+
+    .roof-lily {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--lily-soft);
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+    }
+
+    .house-body {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-top: none;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      padding: 22px;
+    }
+
+    .grid-3x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .drawer {
+      position: relative;
+      border: 1.5px solid rgba(74, 94, 79, 0.22);
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, #fbf7f0 0%, #f2e8da 100%);
+      padding: 14px 12px 16px;
+      min-height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .drawer:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(44, 37, 33, 0.09);
+      border-color: var(--sage);
+    }
+
+    .drawer.opened {
+      background: linear-gradient(180deg, #fffdfd 0%, #f7ecef 100%);
+      border-color: rgba(201, 138, 155, 0.55);
+    }
+
+    .drawer.locked {
+      background: linear-gradient(180deg, #f3eee7 0%, #e7dfd4 100%);
+      border-style: dashed;
+      opacity: 0.88;
+    }
+
+    .drawer-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+    }
+
+    .drawer.opened .status-pill { background: var(--lily-soft); color: #8f4d62; }
+    .drawer.unlocked:not(.opened) .status-pill { background: #dce8de; color: var(--sage-deep); }
+    .drawer.locked .status-pill { background: #e2dad0; color: #6b5e55; }
+
+    .lily-icon { width: 38px; height: 38px; margin: 4px 0; }
+    .drawer-date { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+    .drawer-handle { width: 42px; height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--gold), #d6b082); margin-top: 8px; }
+
+    .porch-note { margin-top: 16px; text-align: center; font-size: 0.84rem; color: var(--ink-soft); }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 28, 24, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px 22px;
+      box-shadow: 0 26px 60px rgba(24, 19, 16, 0.28);
+      animation: popIn 0.22s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-tag { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sage); margin-bottom: 6px; }
+    .modal-title { margin: 0 0 14px; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.9rem; line-height: 1.1; }
+    .modal-message {
+      margin: 0;
+      font-size: 1.03rem;
+      line-height: 1.72;
+      background: var(--surface-warm);
+      border-left: 3px solid var(--lily);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 18px;
+    }
+    .modal-locked { margin: 0; font-size: 0.98rem; line-height: 1.65; color: var(--ink-soft); background: #f1ebe3; border-radius: 14px; padding: 16px 18px; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-group, .action-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--sage-deep); color: #fff; }
+    .btn-secondary { background: #eadfd1; color: var(--ink); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 560px) {
+      .house-body { padding: 14px; }
+      .grid-3x3 { gap: 9px; }
+      .drawer { padding: 10px 8px 12px; min-height: 112px; }
+      .drawer-date { font-size: 1.12rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="badge">Casita de lirios · 9 cajones</div>
+      <h1>Para mi Canelita Bella</h1>
+      <p class="subtitle">Un pedacito de cariño para cerrar el año juntos · 23 al 31 de diciembre</p>
+    </header>
+
+    <section class="progress-card" aria-label="Progreso del calendario">
+      <div class="progress-meta">
+        <span id="progressText">0 de 9 cajones abiertos</span>
+        <span id="todayLabel"></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </section>
+
+    <section class="house-wrap" aria-label="Calendario interactivo en forma de casita">
+      <div class="chimney" aria-hidden="true"></div>
+      <div class="roof" aria-hidden="true">
+        <div class="roof-lily">
+          <span>✿</span>
+          <span>Lirios de diciembre</span>
+          <span>✿</span>
+        </div>
+      </div>
+      <div class="house-body">
+        <div class="grid-3x3" id="drawersGrid"></div>
+        <p class="porch-note">Cada cajón se habilita según la fecha real de tu dispositivo. Los ya abiertos puedes releerlos cuando quieras.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-tag" id="modalTag"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <div class="nav-group">
+          <button class="btn btn-secondary" id="prevBtn" type="button">Anterior</button>
+          <button class="btn btn-secondary" id="nextBtn" type="button">Siguiente</button>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-secondary" id="copyBtn" type="button" hidden>Copiar mensaje</button>
+          <button class="btn btn-primary" id="closeBtn" type="button">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "calendario_thais_2026_abiertos_v1";
+
+    const ENTRIES = [
+      { day: 1, date: "2026-12-23", label: "23 dic", fullDate: "23 de diciembre de 2026", text: "Qué bien se siente que formes parte de mis días, mi vida. Contigo todo tiene otro brillo, mi niña preciosa. Me encanta cuidarte en silencio y sentir lo bonito que es tenerte en los detalles que me has regalado, ya que para mí siempre estás presente en esos lindos detalles." },
+      { day: 2, date: "2026-12-24", label: "24 dic", fullDate: "24 de diciembre de 2026", text: "Si hoy tuviera que elegir una canción de fondo para todo el día, sería una de esas bonitas y tranquilas que me recuerdan a ute, mi niña preciosa. Así como la canción de Elvis Presley («Can't Help Falling in Love»), con esa ternura que me calma y esa dulzura que haces transmitir cuando estoy contigo, confirmándome que mi lugar favorito es tu corazón." },
+      { day: 3, date: "2026-12-25", label: "25 dic", fullDate: "25 de diciembre de 2026", text: "¡Feliz Navidad, mi niña tikitaa 💕! De verdad que no necesito ningún regalo envuelto porque el mejor regalo que me pudo dar la vida fue coincidir contigo. Espero que hoy la pases súper bonito, rodeada de paz, cariño, cosas ricas y motivos para sonreír. Gracias por iluminarme los días con tu forma de ser, por tu ternura y por hacer que todo se sienta más lindo desde que estás aquí. Ute se merece todo lo bueno de este mundo, hoy y siempre, mi canelitaa hermosa. Ojalá esta Navidad te abrace tan bonito como yo quisiera abrazarte ahorita, mi vida." },
+      { day: 4, date: "2026-12-26", label: "26 dic", fullDate: "26 de diciembre de 2026", text: "No sé por qué, pero las cosas que tienen encanto, que se sienten sinceras y que dan paz sin hacer ruido siempre me recuerdan a ute, mi amorcito. Es como que sin darte cuenta haces que todo lo bonito tenga tu nombre en mi cabeza, como un lirio que nunca se apaga." },
+      { day: 5, date: "2026-12-27", label: "27 dic", fullDate: "27 de diciembre de 2026", text: "Si hoy armáramos un viaje corto sin mapa, no me importaría el destino mientras sea contigo, mi corazón preciosa. Con ute cualquier lugar se siente como casa, incluso en los días más simples." },
+      { day: 6, date: "2026-12-28", label: "28 dic", fullDate: "28 de diciembre de 2026", text: "De verdad que ute se merece todo lo bonito de este mundo, mi canelitaa. No hay un solo día en el que no me dé cuenta de lo especial que es y de la suerte tan grande que tengo de tenerla cerca, de poder quererla y cuidarla a mi manera. Me encanta ver cómo cualquier cosa sencilla se vuelve más linda cuando ute está, porque tiene una forma de ser que abraza el alma, mi vida." },
+      { day: 7, date: "2026-12-29", label: "29 dic", fullDate: "29 de diciembre de 2026", text: "Si hoy pudiera consentirte sin límite de nada, te llevaría tu antojo favorito solo para verte feliz, mi vida. Porque verte bien y contenta es de mis cosas favoritas." },
+      { day: 8, date: "2026-12-30", label: "30 dic", fullDate: "30 de diciembre de 2026", text: "Si tuviéramos que ponerle título a este año como si fuera una serie o peli, definitivamente tendría que llevar tu nombre, mi niña. Fuiste y serás mi parte favorita de principio a fin." },
+      { day: 9, date: "2026-12-31", label: "31 dic", fullDate: "31 de diciembre de 2026", text: "Ute sabe que cerrar el año contigo es lo mejor que me pudo haber pasado, mi amor. De verdad que en medio de todo lo que fue este año, tenerte, escucharte y compartir estos momentos contigo fue lo más bonito. Contigo cualquier recuerdo vale la pena, hasta los más chiquitos o sin sentido. Gracias por estar, por tu forma de ser y por quedarte en mi vida; ojalá el año que viene nos traiga un montón de días tranquilos, risas y cosas que guardar. Confío en que nos va a ir bien en lo que nos propongamos, porque Dios está con nosotros. Te quiero tanto, mi niña tikitaa." }
+    ];
+
+    function getLocalDateKey(now = new Date()) {
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function loadOpenedDays() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveOpenedDays(set) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...set])); } catch {}
+    }
+
+    function lilySvg(opened) {
+      const petal = opened ? "#c98a9b" : "#8aa190";
+      const inner = opened ? "#f7e6ec" : "#eef3ef";
+      return `
+        <svg class="lily-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <path d="M24 6C28 14 29 22 24 28C19 22 20 14 24 6Z" fill="${petal}"/>
+          <path d="M11 16C19 18 24 23 24 30C17 29 12 24 11 16Z" fill="${petal}" opacity="0.88"/>
+          <path d="M37 16C29 18 24 23 24 30C31 29 36 24 37 16Z" fill="${petal}" opacity="0.88"/>
+          <path d="M16 36C19 30 22 28 24 28C26 28 29 30 32 36C27 37 21 37 16 36Z" fill="#5c7361"/>
+          <circle cx="24" cy="24" r="3.2" fill="${inner}"/>
+        </svg>
+      `;
+    }
+
+    const gridEl = document.getElementById("drawersGrid");
+    const progressTextEl = document.getElementById("progressText");
+    const progressFillEl = document.getElementById("progressFill");
+    const todayLabelEl = document.getElementById("todayLabel");
+    const backdropEl = document.getElementById("modalBackdrop");
+    const modalTagEl = document.getElementById("modalTag");
+    const modalTitleEl = document.getElementById("modalTitle");
+    const modalBodyEl = document.getElementById("modalBody");
+    const prevBtnEl = document.getElementById("prevBtn");
+    const nextBtnEl = document.getElementById("nextBtn");
+    const copyBtnEl = document.getElementById("copyBtn");
+    const closeBtnEl = document.getElementById("closeBtn");
+    const toastEl = document.getElementById("toast");
+
+    let openedSet = loadOpenedDays();
+    let currentIndex = 0;
+    let currentCopyText = "";
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    
